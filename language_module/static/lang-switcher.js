@@ -788,10 +788,7 @@
     if (match) {
       currentRowId = `${match.country.id}:${match.lang.code}`;
       if (labelEl) {
-        labelEl.textContent =
-          currentRowId === "us:en"
-            ? "EN"
-            : `${match.country.id.toUpperCase()}-${match.lang.code.split("-")[0].toUpperCase()}`;
+        labelEl.textContent = match.lang.native_name;
       }
     } else if (labelEl) {
       labelEl.textContent = currentLang.toUpperCase();
