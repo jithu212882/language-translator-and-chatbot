@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "https://spaitinfotech.com/",
+    "https://spaitinfotech.com/about_us",
+    "https://spaitinfotech.com/service",
+    "https://spaitinfotech.com/faqs",
+    "https://spaitinfotech.com/contact"
+  ],
+  "sitemap": "",
+  "exclude": [
+    "/career",
+    "/careers"
+  ]
+}
+

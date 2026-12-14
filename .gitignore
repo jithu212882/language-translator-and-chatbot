@@ -1,0 +1,12 @@
+.env
+**/.env
+leads.json
+**/leads.json
+chatlog.jsonl
+**/chatlog.jsonl
+node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+*.bak
+*.log

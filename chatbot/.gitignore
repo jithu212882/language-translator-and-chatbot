@@ -1,0 +1,7 @@
+.env
+leads.json
+chatlog.jsonl
+node_modules/
+__pycache__/
+*.bak
+*.log

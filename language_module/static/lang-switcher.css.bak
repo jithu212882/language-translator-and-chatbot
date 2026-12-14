@@ -1,0 +1,273 @@
+/* Noto Sans fallback stack for global scripts (Tamil, Hindi, Arabic, CJK, Thai, etc.) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap");
+
+:root {
+  --ls-font-stack: var(--font-main, "Instrument Sans", Arial, sans-serif),
+    "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Arabic",
+    "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans Thai", sans-serif;
+}
+
+body {
+  font-family: var(--ls-font-stack);
+}
+
+/* Safe layout fixes for longer translations (e.g. German, Russian) */
+h1, h2, h3, h4, p, a, button, span, blockquote {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.ls-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--ls-font-stack);
+}
+
+.ls-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light, rgba(1, 1, 11, 0.14));
+  background: var(--bg-light, #ffffff);
+  color: var(--text-dark, #01010b);
+  font-family: var(--ls-font-stack);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.ls-trigger:hover,
+.ls-trigger:focus-visible {
+  border-color: var(--accent, #4f46e5);
+  outline: none;
+}
+
+.ls-trigger svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.ls-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(1, 1, 11, 0.2);
+  border-top-color: var(--accent, #4f46e5);
+  border-radius: 50%;
+  animation: ls-spin 0.7s linear infinite;
+  display: none;
+}
+
+.ls-switcher.ls-is-loading .ls-spinner {
+  display: inline-block;
+}
+
+@keyframes ls-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ls-backdrop {
+  display: none;
+}
+
+/* Closed by default; only opens when .ls-open is on .ls-switcher */
+.ls-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 9999;
+  width: min(540px, 92vw);
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--bg-light, #ffffff);
+  color: var(--text-dark, #01010b);
+  border: 1px solid var(--border-light, rgba(1, 1, 11, 0.14));
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 18px 48px rgba(1, 1, 11, 0.18);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.ls-panel[hidden] {
+  display: none !important;
+}
+
+.ls-open .ls-panel {
+  display: grid;
+}
+
+.ls-sheet-header {
+  display: none;
+}
+
+.ls-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dark, #01010b);
+  font-family: var(--ls-font-stack);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ls-option:hover,
+.ls-option:focus-visible {
+  background: rgba(79, 70, 229, 0.08);
+  border-color: rgba(79, 70, 229, 0.25);
+  outline: none;
+}
+
+.ls-option.ls-active {
+  background: var(--bg-dark, #01010b);
+  color: var(--text-light, #ffffff);
+}
+
+.ls-native {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.ls-code {
+  display: block;
+  font-size: 11px;
+  line-height: 1.2;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+/* Non-blocking error/status toast */
+.ls-toast {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 10000;
+  background: var(--bg-dark, #01010b);
+  color: var(--text-light, #ffffff);
+  border: 1px solid var(--border-dark, rgba(255, 255, 255, 0.14));
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: var(--ls-font-stack);
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ls-toast.ls-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RTL overrides */
+html[dir="rtl"] .ls-panel {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .ls-option {
+  text-align: right;
+  align-items: flex-end;
+}
+
+html[dir="rtl"] .service-item:hover {
+  padding-left: 0;
+  padding-right: 12px;
+}
+
+html[dir="rtl"] .chat-fab {
+  right: auto;
+  left: 24px;
+}
+
+/* Mobile bottom sheet (max-width: 768px) */
+@media (max-width: 768px) {
+  .ls-trigger .ls-current-label {
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ls-open .ls-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(1, 1, 11, 0.55);
+  }
+
+  .ls-panel {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100vw;
+    max-height: 75vh;
+    border-radius: 18px 18px 0 0;
+    padding: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    z-index: 9999;
+  }
+
+  .ls-sheet-header {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--border-light, rgba(1, 1, 11, 0.12));
+  }
+
+  .ls-sheet-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .ls-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light, rgba(1, 1, 11, 0.14));
+    background: transparent;
+    color: var(--text-dark, #01010b);
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ls-option {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+}
