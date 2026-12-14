@@ -765,7 +765,7 @@
       for (const group of col) {
         for (const c of group.countries) {
           if (c.id === cId) {
-            const l = c.langs.find((x) => x.code === (lCode || langCode));
+            const l = c.langs.find((x) => x.code === langCode);
             if (l) return { country: c, lang: l };
           }
         }
